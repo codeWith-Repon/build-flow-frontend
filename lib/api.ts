@@ -118,6 +118,52 @@ export async function postNewsletter(email: string) {
   return (await res.json()) as ApiEnvelope;
 }
 
+export type PlanLimits = {
+  workspaces: number | null;
+  projectsPerWorkspace: number | null;
+  seats: number | null;
+  apiKeys: number | null;
+  webhooks: number | null;
+};
+
+export type PlanConfig = {
+  id: string;
+  key: string;
+  name: string;
+  priceCents: number;
+  stripePriceId: string | null;
+  isActive: boolean;
+  isDefault: boolean;
+  sortOrder: number;
+  limits: PlanLimits;
+};
+
+// Live plan catalogue from the backend — public, no auth. Returns `null`
+// (never throws) on any failure so the pricing page can fall back to its
+// static copy instead of breaking for visitors when the API is unreachable
+// (e.g. a cold start on a free-tier host).
+export async function getPlans(): Promise<PlanConfig[] | null> {
+  const base = siteConfig.apiUrl.replace(/\/$/, "");
+  try {
+    const res = await fetch(`${base}/plans`, {
+      headers: { Accept: "application/json" },
+      // Revalidate periodically rather than on every request — pricing
+      // rarely changes and this is a static marketing page.
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return null;
+    const body = (await res.json().catch(() => null)) as
+      | ApiEnvelope<PlanConfig[]>
+      | null;
+    if (!body?.success || !body.data) return null;
+    return body.data
+      .filter((p) => p.isActive)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+  } catch {
+    return null;
+  }
+}
+
 export function humanExpires(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

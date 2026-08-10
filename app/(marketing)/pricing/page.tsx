@@ -5,6 +5,7 @@ import { CompareTable } from "@/components/marketing/pricing/compare-table";
 import { FAQ, type FaqItem } from "@/components/marketing/faq";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { buildMetadata } from "@/lib/seo";
+import { getPlans } from "@/lib/api";
 
 export const metadata: Metadata = buildMetadata({
   title: "Pricing",
@@ -36,7 +37,12 @@ const PRICING_FAQ: FaqItem[] = [
   },
 ];
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  // Server-fetched — live catalogue from the backend at build/request time.
+  // `getPlans()` never throws; PricingCards falls back to its static copy
+  // if this comes back null (API unreachable).
+  const plans = await getPlans();
+
   return (
     <>
       <PageHero
@@ -45,7 +51,7 @@ export default function PricingPage() {
         subtitle="Free forever for small teams. Self-hostable on every plan. No 'Contact sales' for basic features."
         align="center"
       />
-      <PricingCards />
+      <PricingCards plans={plans} />
       <CompareTable />
       <FAQ items={PRICING_FAQ} title="Pricing questions" eyebrow="FAQ" />
       <CtaBand />
