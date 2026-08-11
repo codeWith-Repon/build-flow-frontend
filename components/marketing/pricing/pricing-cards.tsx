@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { appHref } from "@/lib/site";
@@ -197,19 +197,31 @@ export function PricingCards({ plans }: PricingCardsProps) {
           <SectionReveal key={p.key} delay={i * 0.06}>
             <div
               className={cn(
-                "relative h-full rounded-[var(--radius-card)] border bg-surface p-6 flex flex-col transition-shadow hover:shadow-lg",
+                "group relative h-full overflow-hidden rounded-card border bg-surface p-6 flex flex-col",
+                "transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg",
                 p.highlighted
                   ? "border-primary ring-2 ring-primary/15 shadow-md"
                   : "border-border shadow-sm"
               )}
             >
+              {p.highlighted && (
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 -top-24 h-40 opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, color-mix(in oklab, var(--primary) 35%, transparent), color-mix(in oklab, var(--accent) 35%, transparent))",
+                  }}
+                />
+              )}
               {p.ribbon && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary text-primary-fg shadow-sm">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary text-primary-fg shadow-sm">
+                  <Sparkles className="h-3 w-3" aria-hidden />
                   {p.ribbon}
                 </span>
               )}
               <h3 className="text-h4">{p.name}</h3>
-              <p className="mt-2 text-sm text-muted min-h-[2.5rem]">
+              <p className="mt-2 text-sm text-muted min-h-10">
                 {p.tagline}
               </p>
 
