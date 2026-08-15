@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/customers",
     "/changelog",
     "/blog",
-    "/docs",
     "/security",
     "/contact",
     "/legal/privacy",

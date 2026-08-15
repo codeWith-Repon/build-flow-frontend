@@ -22,7 +22,6 @@ const NAV = [
   { href: "/pricing", label: "Pricing" },
   { href: "/customers", label: "Customers" },
   { href: "/changelog", label: "Changelog" },
-  { href: "/docs", label: "Docs" },
 ];
 
 export function Navbar() {

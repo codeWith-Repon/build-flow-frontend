@@ -4,7 +4,7 @@ import { appHref } from "@/lib/site";
 export function CtaBand({
   title = "Your team is ready to flow.",
   primary = { label: "Start free", href: appHref("/register") },
-  secondary = { label: "Read the docs", href: "/docs" },
+  secondary = { label: "Explore features", href: "/features" },
 }: {
   title?: string;
   primary?: { label: string; href: string };

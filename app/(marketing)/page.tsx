@@ -7,17 +7,14 @@ import { HowItWorks } from "@/components/marketing/how-it-works";
 import { DeepDive } from "@/components/marketing/deep-dive";
 import { StatsBand } from "@/components/marketing/stats-band";
 import { Testimonials } from "@/components/marketing/testimonials";
-import { PricingTeaser } from "@/components/marketing/pricing-teaser";
 import { FAQ } from "@/components/marketing/faq";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { getPlans } from "@/lib/api";
 
 export const metadata: Metadata = buildMetadata({ path: "/" });
 
-export default async function LandingPage() {
-  const plans = await getPlans();
+export default function LandingPage() {
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -45,7 +42,6 @@ export default async function LandingPage() {
       <DeepDive />
       <StatsBand />
       <Testimonials />
-      <PricingTeaser plans={plans} />
       <FAQ />
       <CtaBand />
     </>

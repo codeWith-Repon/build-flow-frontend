@@ -30,7 +30,6 @@ const COLS: Array<{
   {
     title: "Resources",
     links: [
-      { href: "/docs", label: "Docs" },
       { href: siteConfig.social.github, label: "GitHub", external: true },
       { href: "/changelog", label: "Release notes" },
     ],
